@@ -1,0 +1,52 @@
+# Python environments
+.venv/
+venv/
+env/
+.python311/
+stroke_gpu_env/
+
+# Python cache/build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# IDE / OS files
+.DS_Store
+Thumbs.db
+.idea/
+
+# Local env/config
+.env
+.env.*
+
+# Generated outputs and model artifacts
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.joblib
+*.pkl
+
+# Datasets and archives
+dataset_archive/
+dataset_src/
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Local installer/download artifacts
+setup/*.exe

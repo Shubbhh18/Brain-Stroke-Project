@@ -1,0 +1,70 @@
+project:
+  name: brain_stroke_detection_localization_report
+  seed: 42
+  device: cuda  # auto|cpu|cuda
+  output_dir: outputs
+
+data:
+  dataset_root: dataset_src  # uses junction created in workspace root
+  class_dirs:
+    normal: "normal"
+    ischemic: "ischemic/png"
+    hemorrhagic: "hemorrhagic/png"
+  segmentation_dirs:
+    images_dir: "segmentation/session_1/images"
+    masks_dir: "segmentation/session_1/masks"
+    images_dir_2: "segmentation/session_2/images"
+    masks_dir_2: "segmentation/session_2/masks"
+  image_extensions: [".png", ".jpg", ".jpeg"]
+  split:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+    group_strategy: "filename_prefix"  # filename_prefix|parent_dir|none
+    filename_prefix_digits: 3          # group key = first N digits of filename (best-effort)
+
+augmentation:
+  rotate_limit: 15
+  hflip_p: 0.5
+  contrast_limit: 0.15
+  gauss_noise_var_limit: [10.0, 50.0]
+
+classification:
+  num_classes: 3
+  class_names: ["Normal", "Ischemic", "Hemorrhagic"]
+  batch_size: 16
+  num_workers: 4
+  epochs_frozen: 3
+  epochs_finetune: 7
+  lr_frozen: 0.001
+  lr_finetune: 0.0001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  label_smoothing: 0.0
+
+models:
+  efficientnet_b4:
+    name: "tf_efficientnet_b4"
+    input_size: 380
+  resnet50:
+    name: "resnet50"
+    input_size: 224
+  swin:
+    name: "swin_base_patch4_window7_224"
+    input_size: 224
+
+hybrid:
+  selection_metric: "roc_auc_ovr"  # accuracy|f1_macro|roc_auc_ovr
+  strategy: "weighted_averaging"   # weighted_averaging|feature_fusion
+  weights:
+    model_a: 0.6
+    model_b: 0.4
+
+segmentation:
+  input_size: 256
+  batch_size: 8
+  num_workers: 4
+  epochs: 30
+  lr: 0.0003
+  weight_decay: 0.00001
+  threshold: 0.5
